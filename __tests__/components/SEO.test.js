@@ -112,6 +112,25 @@ describe('SEO structured data', () => {
   })
 })
 
+describe('article canonical', () => {
+  it.each([['en', '/en'], ['zh-CN', '']])('uses the published slug in locale %s', (locale, prefix) => {
+    const nextRouter = require('next/router')
+    const original = nextRouter.useRouter()
+    const router = jest.spyOn(nextRouter, 'useRouter').mockReturnValue({
+      ...original, route: '/[prefix]/[slug]', locale, defaultLocale: 'zh-CN'
+    })
+    try {
+      siteConfig.mockImplementation((key, fallback) => baseSiteConfig[key] ?? fallback)
+      const { container } = render(<SEO siteInfo={{ title: 'Blog' }} post={{ type: 'Post', slug: 'article/one', title: 'One' }} />)
+      const canonicals = container.querySelectorAll('link[rel="canonical"]')
+      expect(canonicals).toHaveLength(1)
+      expect(canonicals[0].href).toBe(`https://example.com${prefix}/article/one`)
+    } finally {
+      router.mockRestore()
+    }
+  })
+})
+
 describe('SEO RSS discovery', () => {
   it('exposes an RSS alternate link for readers and browsers', () => {
     const { container } = renderSeo('')

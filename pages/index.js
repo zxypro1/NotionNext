@@ -9,6 +9,7 @@ import {
 import { formatNotionBlock } from '@/lib/db/notion/getPostBlocks'
 import { generateRobotsTxt } from '@/lib/utils/robots.txt'
 import { generateRss, shouldGenerateRssForLocale } from '@/lib/utils/rss'
+import { isExport } from '@/lib/utils/buildMode'
 import { generateSitemapXml } from '@/lib/utils/sitemap.xml'
 import { DynamicLayout } from '@/themes/theme'
 import { generateRedirectJson } from '@/lib/utils/redirect'
@@ -114,8 +115,8 @@ export async function getStaticProps(req) {
     if (shouldGenerateRssForLocale({ locale })) {
       await generateRss(props)
     }
-    // 生成
-    generateSitemapXml(props)
+    // The server route owns /sitemap.xml on ISR deployments.
+    if (isExport()) generateSitemapXml(props)
     // 检查数据是否需要从algolia删除
     await checkDataFromAlgolia(props)
     if (siteConfig('UUID_REDIRECT', false, props?.NOTION_CONFIG)) {
