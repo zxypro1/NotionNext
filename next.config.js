@@ -260,6 +260,11 @@ const nextConfig = {
           source: '/feed',
           destination: '/rss/feed.xml',
           permanent: true
+        },
+        {
+          source: '/article/40ff8591-8632-81e8-a862-d1df013dc6ec',
+          destination: '/article/tibo-dog-grok-cursor-4-days',
+          permanent: true
         }
       ]
     },
