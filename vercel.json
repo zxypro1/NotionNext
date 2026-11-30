@@ -2,5 +2,12 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_MESSAGE\" in *\"[skip-version]\"*) exit 0;; *) exit 1;; esac",
+  "redirects": [
+    {
+      "source": "/article/40ff8591-8632-81e8-a862-d1df013dc6ec",
+      "destination": "/article/tibo-dog-grok-cursor-4-days",
+      "permanent": true
+    }
+  ],
   "headers": []
 }
