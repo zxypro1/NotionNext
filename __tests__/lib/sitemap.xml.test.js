@@ -25,14 +25,17 @@ describe('generateSitemapXml', () => {
       },
       allPages: [
         {
+          type: 'Post', status: 'Published',
           slug: '/hello-world',
           publishDay: '2026-02-20'
         },
         {
+          type: 'Post', status: 'Published',
           slug: 'https://external.com/landing',
           publishDay: '2026-02-20'
         },
         {
+          type: 'Page', status: 'Published',
           slug: 'https://example.com/internal/page',
           publishDay: 'invalid-date'
         }

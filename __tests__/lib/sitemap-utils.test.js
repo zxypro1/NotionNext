@@ -1,6 +1,7 @@
 import {
   buildSitemapLoc,
   createSiteUrl,
+  getSitemapFields,
   normalizeSitemapBaseUrl,
   normalizeSitemapLocale,
   normalizeSiteUrl,
@@ -131,5 +132,29 @@ describe('sitemap-utils', () => {
         '2026-01-01'
       )
     })
+  })
+})
+
+describe('getSitemapFields', () => {
+  it('includes public localized content, skips navigation and uses actual edits', () => {
+    const post = { type: 'Post', status: 'Published', slug: 'article/one' }
+    const fields = getSitemapFields('https://example.com', [
+      post,
+      { ...post, lastEditedDate: '2026-11-25T10:15:00Z' },
+      { ...post, type: 'Page', slug: 'links', publishDay: '2024-01-01' },
+      { ...post, type: 'Menu', slug: '/en' },
+      { ...post, type: 'SubMenu', slug: '/search' },
+      { ...post, slug: 'locked', password: 'protected' },
+      { ...post, slug: 'unlisted', status: 'Invisible' },
+      { ...post, slug: 'https://elsewhere.test/post' }
+    ], 'fr')
+
+    expect(fields.map(f => f.loc)).toEqual(
+      ['', '/archive', '/category', '/tag', '/article/one', '/links']
+        .map(path => 'https://example.com/fr' + path)
+    )
+    expect(fields.filter(f => f.lastmod)).toEqual([{
+      loc: 'https://example.com/fr/article/one', lastmod: '2026-11-25'
+    }])
   })
 })

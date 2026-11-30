@@ -1,7 +1,7 @@
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { getPwaConfig } from '@/lib/pwa'
-import { createSiteUrl, normalizeSiteUrl } from '@/lib/sitemap-utils'
+import { buildSitemapLoc, createSiteUrl, normalizeSiteUrl } from '@/lib/sitemap-utils'
 import { isHttpLink, loadExternalResource } from '@/lib/utils'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
@@ -61,7 +61,11 @@ const SEO = props => {
     keywords = post?.tags?.join(',')
   }
   if (meta) {
-    url = createSiteUrl(url, meta.slug) || url
+    url = buildSitemapLoc({
+      baseUrl: url,
+      locale: router.defaultLocale && router.locale !== router.defaultLocale ? router.locale : '',
+      slug: meta.slug
+    }) || url
     image = getAbsoluteImageUrl(meta.image || '/bg_image.jpg', LINK)
   }
   const TITLE = siteConfig('TITLE')
